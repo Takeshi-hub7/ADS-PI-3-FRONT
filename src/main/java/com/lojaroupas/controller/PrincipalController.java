@@ -134,18 +134,20 @@ public class PrincipalController {
         abrirTela(TELA_INICIO, botaoInicio);
     }
 
-    /** Abre a tela de trajes (provisória). */
-    @FXML
-    private void abrirTrajes() {
-        abrirEmConstrucao("Trajes",
-                "Cadastro de trajes e controle de status", botaoTrajes);
-    }
+    /** Abre a tela de trajes. */
+@FXML
+private void abrirTrajes() {
+    abrirTela(TELA_TRAJES, botaoTrajes);
+}
 
     /** Abre a tela de peças do acervo. */
     @FXML
     private void abrirPecas() {
         abrirTela(TELA_PECAS, botaoPecas);
     }
+
+    /** Arquivo FXML da tela de trajes. */
+private static final String TELA_TRAJES = "TrajesView.fxml";
 
     /** Abre a tela de locações. */
     @FXML
