@@ -93,6 +93,7 @@ public final class Navegador {
             T controlador = carregador.getController();
             return new Tela<>(raiz, controlador);
         } catch (IOException e) {
+            e.printStackTrace();
             throw new IllegalStateException("Erro ao carregar "
                     + nomeArquivo + ": " + e.getMessage(), e);
         }

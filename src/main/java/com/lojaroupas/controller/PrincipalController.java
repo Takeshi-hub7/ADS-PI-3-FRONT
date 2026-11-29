@@ -1,3 +1,4 @@
+
 package com.lojaroupas.controller;
 
 import com.lojaroupas.model.PerfilAcesso;
@@ -31,6 +32,9 @@ public class PrincipalController {
 
     /** Arquivo FXML da tela de peças. */
     private static final String TELA_PECAS = "PecasView.fxml";
+
+    /** Arquivo FXML da tela de trajes. */
+    private static final String TELA_TRAJES = "TrajesView.fxml";
 
     /** Arquivo FXML da tela de funcionários. */
     private static final String TELA_FUNCIONARIOS = "FuncionariosView.fxml";
@@ -108,7 +112,7 @@ public class PrincipalController {
         rotuloUsuario.setText(Sessao.getUsuarioLogado().getNome());
         rotuloPerfil.setText(
                 perfil == PerfilAcesso.ADMIN ? "Proprietário" : "Funcionário");
-            rotuloServidor.setText(Configuracao.descreverServidor());
+        rotuloServidor.setText(Configuracao.descreverServidor());
 
         botoesMenu = List.of(botaoInicio, botaoTrajes, botaoPecas,
                 botaoLocacoes, botaoAgenda, botaoClientes,
@@ -118,10 +122,9 @@ public class PrincipalController {
             esconder(botaoFuncionarios);
             esconder(botaoFinanceiro);
         }
-        // Telas previstas para as próximas versões (item 11 de ES II):
-        // ficam visíveis no menu, mas sem ação.
-        for (Button botao : List.of(botaoTrajes, botaoAgenda,
-                botaoFinanceiro)) {
+
+        // Agenda e financeiro continuam como itens previstos.
+        for (Button botao : List.of(botaoAgenda, botaoFinanceiro)) {
             marcarEmBreve(botao);
         }
 
@@ -135,19 +138,16 @@ public class PrincipalController {
     }
 
     /** Abre a tela de trajes. */
-@FXML
-private void abrirTrajes() {
-    abrirTela(TELA_TRAJES, botaoTrajes);
-}
+    @FXML
+    private void abrirTrajes() {
+        abrirTela(TELA_TRAJES, botaoTrajes);
+    }
 
     /** Abre a tela de peças do acervo. */
     @FXML
     private void abrirPecas() {
         abrirTela(TELA_PECAS, botaoPecas);
     }
-
-    /** Arquivo FXML da tela de trajes. */
-private static final String TELA_TRAJES = "TrajesView.fxml";
 
     /** Abre a tela de locações. */
     @FXML
