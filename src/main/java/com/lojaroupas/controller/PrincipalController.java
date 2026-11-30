@@ -38,6 +38,9 @@ public class PrincipalController {
     /** Arquivo FXML da tela de locações. */
     private static final String TELA_LOCACOES = "LocacoesView.fxml";
 
+    /** Arquivo FXML da agenda. */
+    private static final String TELA_AGENDA = "AgendaView.fxml";
+
     /** Classe de estilo dos itens previstos para as próximas versões. */
     private static final String CLASSE_EM_BREVE = "em-breve";
 
@@ -120,8 +123,7 @@ public class PrincipalController {
         }
         // Telas previstas para as próximas versões (item 11 de ES II):
         // ficam visíveis no menu, mas sem ação.
-        for (Button botao : List.of(botaoTrajes, botaoAgenda,
-                botaoFinanceiro)) {
+        for (Button botao : List.of(botaoTrajes, botaoFinanceiro)) {
             marcarEmBreve(botao);
         }
 
@@ -155,11 +157,10 @@ private static final String TELA_TRAJES = "TrajesView.fxml";
         abrirTela(TELA_LOCACOES, botaoLocacoes);
     }
 
-    /** Abre a tela da agenda de provas (provisória). */
+    /** Abre a agenda de eventos e devoluções. */
     @FXML
     private void abrirAgenda() {
-        abrirEmConstrucao("Agenda de Provas",
-                "Horários marcados para prova e ajuste", botaoAgenda);
+        abrirTela(TELA_AGENDA, botaoAgenda);
     }
 
     /** Abre a tela de clientes. */

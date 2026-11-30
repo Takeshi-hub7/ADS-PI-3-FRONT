@@ -261,3 +261,27 @@
     -fx-background: transparent;
 }
 .situacao-inativo { -fx-text-fill: -cor-texto-fraco; }
+
+/* ===== Agenda (calendário do mês) ===== */
+.dia-semana { -fx-font-family: "Inter SemiBold"; -fx-font-size: 12.5px;
+              -fx-text-fill: -cor-texto-fraco; -fx-padding: 0 0 2 0; }
+.dia-calendario {
+    -fx-background-color: white;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 8;
+    -fx-cursor: hand;
+}
+.dia-calendario:hover { -fx-background-color: #fbf6ee; }
+.dia-calendario.fora-do-mes { -fx-background-color: #f6f2ec; }
+.dia-calendario.fora-do-mes .dia-numero { -fx-text-fill: #b3a8a8; }
+.dia-calendario.hoje { -fx-border-color: -cor-dourado; -fx-border-width: 2; }
+.dia-calendario.selecionado { -fx-background-color: -cor-primaria-clara;
+                              -fx-border-color: -cor-primaria; -fx-border-width: 2; }
+.dia-numero { -fx-font-family: "Inter SemiBold"; -fx-font-size: 14px;
+              -fx-text-fill: -cor-texto; }
+.marca-evento, .legenda-evento { -fx-text-fill: -cor-primaria; }
+.marca-devolucao, .legenda-devolucao { -fx-text-fill: #8a6a1f; }
+.marca-evento, .marca-devolucao { -fx-font-family: "Inter SemiBold"; -fx-font-size: 13px; }
+.legenda-evento, .legenda-devolucao { -fx-font-size: 12.5px; }

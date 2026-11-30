@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Tela de agenda: calendário do mês com os eventos e as devoluções
+    das locações, e a lista do dia selecionado.
+    Controller: AgendaController. Os dados vêm das locações da API;
+    o sistema ainda não registra datas de prova e retirada.
+-->
+<VBox xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lojaroupas.controller.AgendaController"
+      spacing="16" styleClass="tela">
+
+    <HBox alignment="CENTER_LEFT">
+        <VBox spacing="4">
+            <Label text="Agenda" styleClass="titulo"/>
+            <Label text="Eventos e devoluções das locações, dia a dia"
+                   styleClass="subtitulo"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Atualizar" onAction="#carregar"
+                styleClass="botao-secundario"/>
+    </HBox>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+        <!-- Calendário do mês -->
+        <VBox styleClass="cartao" spacing="12" HBox.hgrow="ALWAYS">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button text="‹" onAction="#mesAnterior"
+                        styleClass="botao-secundario"/>
+                <Label fx:id="rotuloMes" styleClass="secao"
+                       minWidth="190" alignment="CENTER"/>
+                <Button text="›" onAction="#proximoMes"
+                        styleClass="botao-secundario"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Hoje" onAction="#irParaHoje"
+                        styleClass="botao-secundario"/>
+            </HBox>
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="● Evento" styleClass="legenda-evento"/>
+                <Label text="● Devolução" styleClass="legenda-devolucao"/>
+                <Label fx:id="rotuloResumoMes" styleClass="dica"/>
+            </HBox>
+            <GridPane fx:id="gradeCalendario" hgap="6" vgap="6"
+                      VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- Dia selecionado -->
+        <VBox styleClass="cartao" spacing="10" prefWidth="360"
+              minWidth="320">
+            <Label fx:id="rotuloDia" styleClass="secao" wrapText="true"/>
+            <Label fx:id="rotuloResumoDia" styleClass="dica"/>
+            <TableView fx:id="tabelaDia" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colunaTipo" text="Tipo" prefWidth="95"/>
+                    <TableColumn fx:id="colunaCliente" text="Cliente" prefWidth="130"/>
+                    <TableColumn fx:id="colunaPecas" text="Peças" prefWidth="110"/>
+                </columns>
+            </TableView>
+            <Label fx:id="rotuloDetalhe" styleClass="dica" wrapText="true"/>
+        </VBox>
+    </HBox>
+</VBox>
