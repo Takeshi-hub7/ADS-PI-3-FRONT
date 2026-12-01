@@ -261,8 +261,6 @@
     -fx-background: transparent;
 }
 .situacao-inativo { -fx-text-fill: -cor-texto-fraco; }
-
-/* ===== Agenda (calendário do mês) ===== */
 .dia-semana { -fx-font-family: "Inter SemiBold"; -fx-font-size: 12.5px;
               -fx-text-fill: -cor-texto-fraco; -fx-padding: 0 0 2 0; }
 .dia-calendario {
